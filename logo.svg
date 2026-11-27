@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="t">
+  <title id="t">Morro Gris</title>
+  <!-- Idea: la marca pintada de un sendero (blanco sobre amarillo, como los PR) y la huella de una perra mayor, en gris. -->
+  <rect width="512" height="512" rx="96" fill="#1F2A36"/>
+  <!-- marca de sendero -->
+  <rect x="136" y="96" width="240" height="38" rx="5" fill="#F4F6F8"/>
+  <rect x="136" y="146" width="240" height="38" rx="5" fill="#F2C230"/>
+  <!-- huella gris -->
+  <g fill="#AEB8C2">
+    <ellipse cx="256" cy="366" rx="74" ry="60"/>
+    <ellipse cx="172" cy="292" rx="25" ry="32" transform="rotate(-22 172 292)"/>
+    <ellipse cx="225" cy="254" rx="26" ry="34" transform="rotate(-7 225 254)"/>
+    <ellipse cx="287" cy="254" rx="26" ry="34" transform="rotate(7 287 254)"/>
+    <ellipse cx="340" cy="292" rx="25" ry="32" transform="rotate(22 340 292)"/>
+  </g>
+</svg>

@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Morro Gris</title>
+<meta name="description" content="Rutes curtes, planeres i amb ombra per a gossos grans i qui els acompanya. Rutas cortas, llanas y con sombra para perros mayores y quien los acompaña.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: la boira de la Plana de Vic de fondo, y el amarillo de las marcas de sendero
+   (PR, blanco sobre amarillo) como único color fuerte. Rótulos anchos como los postes indicadores. */
+:root {
+  --fog: #E4E8EB;        /* boira: gris niebla con un punto azul */
+  --surface: #F6F8F9;
+  --ink: #1F2A36;        /* pizarra */
+  --muted: #586473;
+  --line: #C3CCD4;
+  --rock: #B7C0C8;       /* granito del Montseny */
+  --blaze: #F2C230;      /* amarillo de marca PR */
+  --blaze-ink: #1F2A36;
+  --paint: #FFFFFF;      /* blanco de marca */
+  --display: "Archivo", "Arial Narrow", Arial, sans-serif;
+  --body: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --fog: #141A20; --surface: #1C232B; --ink: #E7ECF0; --muted: #98A3AF; --line: #2E3944;
+    --rock: #3A4652; --blaze: #F2C230; --blaze-ink: #1F2A36; --paint: #E7ECF0;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --fog: #141A20; --surface: #1C232B; --ink: #E7ECF0; --muted: #98A3AF; --line: #2E3944;
+  --rock: #3A4652; --blaze: #F2C230; --blaze-ink: #1F2A36; --paint: #E7ECF0;
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html[lang="ca"] .es, html[lang="es"] .ca { display: none !important; }
+body { margin: 0; background: var(--fog); color: var(--ink); font: 400 1.0625rem/1.65 var(--body); }
+.wrap {
+  max-width: 68rem; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+a { color: inherit; text-decoration-color: var(--blaze); text-decoration-thickness: 3px; text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 5px; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--blaze); outline-offset: 2px; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.05; text-wrap: balance; margin: 0; }
+.sign { font-family: var(--display); font-stretch: 125%; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; }
+
+/* Barra superior */
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1rem; border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: 0.625rem; font-size: 0.9375rem; }
+.brand img { width: 2.25rem; height: 2.25rem; }
+.lang { display: flex; border: 1.5px solid var(--ink); border-radius: 4px; overflow: hidden; }
+.lang button { font: 700 0.8125rem var(--display); font-stretch: 125%; letter-spacing: 0.06em; padding: 0.375rem 0.75rem; border: 0; background: transparent; color: var(--ink); cursor: pointer; }
+.lang button[aria-pressed="true"] { background: var(--ink); color: var(--fog); }
+
+/* Portada */
+.hero { padding-block: 3.5rem 4rem; }
+.hero .wrap { display: grid; gap: 2.5rem; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: center; }
+.eyebrow { font: 500 0.8125rem var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin: 0 0 1.25rem; }
+.hero h1 { font-size: clamp(2.5rem, 6.5vw, 4.5rem); font-weight: 800; letter-spacing: -0.01em; }
+.hero h1 mark { background: linear-gradient(transparent 58%, var(--blaze) 58% 92%, transparent 92%); color: inherit; padding: 0 0.1em; }
+.hero p.lead { font-size: 1.25rem; max-width: 33rem; margin: 1.5rem 0 0; }
+/* Roca pintada con la marca de sendero */
+.rock {
+  justify-self: center; width: min(100%, 18rem); max-width: 100%; aspect-ratio: 1 / 0.92;
+  background: var(--rock); border-radius: 46% 54% 40% 60% / 52% 44% 56% 48%;
+  display: grid; place-content: center; justify-items: center; gap: 0.5rem; padding: 2rem;
+  transform: rotate(-3deg);
+}
+.rock i { display: block; width: 7.5rem; height: 1.25rem; border-radius: 2px; }
+.rock i.w { background: var(--paint); }
+.rock i.y { background: var(--blaze); }
+.rock strong { margin-top: 0.75rem; font-size: 2.75rem; line-height: 1; color: var(--ink); }
+.rock span { font: 500 0.75rem var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink); }
+
+main section { padding-block: 3.5rem; border-top: 1px solid var(--line); }
+.section-head { display: grid; gap: 0.75rem; margin-bottom: 2.25rem; max-width: 42rem; }
+.section-head h2 { font-size: clamp(1.75rem, 4vw, 2.625rem); font-weight: 800; }
+.section-head p { margin: 0; color: var(--muted); }
+
+/* Criterios: tablillas de poste indicador */
+.rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1.75rem 1.5rem; }
+.rule { min-width: 0; display: grid; gap: 0.625rem; align-content: start; }
+.rule h3 {
+  justify-self: start; font-size: 0.875rem; padding: 0.5rem 1.75rem 0.5rem 0.75rem;
+  background: var(--ink); color: var(--fog);
+  clip-path: polygon(0 0, calc(100% - 0.875rem) 0, 100% 50%, calc(100% - 0.875rem) 100%, 0 100%);
+}
+.rule p { margin: 0; }
+
+/* Fichas */
+.filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.75rem; }
+.filters button {
+  font: 600 0.875rem var(--display); padding: 0.5rem 0.875rem; border-radius: 4px; cursor: pointer;
+  border: 1.5px solid var(--ink); background: transparent; color: var(--ink);
+}
+.filters button[aria-pressed="true"] { background: var(--ink); color: var(--fog); }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); gap: 1.25rem; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; display: flex; flex-direction: column; min-width: 0; }
+.card header { padding: 1.25rem 1.25rem 0.875rem; display: grid; gap: 0.375rem; }
+.zone { font: 500 0.75rem var(--mono); letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+.card h3 { font-size: 1.375rem; font-weight: 700; }
+.badge { justify-self: start; font: 600 0.75rem var(--display); padding: 0.125rem 0.5rem; border-radius: 3px; border: 1.5px dashed var(--muted); color: var(--muted); }
+.badge.ok { border-style: solid; border-color: var(--ink); color: var(--ink); }
+.tram { margin: 0 1.25rem; display: grid; gap: 0.375rem; }
+.tram b {
+  justify-self: start; font: 800 0.75rem var(--display); font-stretch: 125%; letter-spacing: 0.05em; text-transform: uppercase;
+  background: var(--blaze); color: var(--blaze-ink); padding: 0.375rem 1.5rem 0.375rem 0.625rem;
+  clip-path: polygon(0 0, calc(100% - 0.75rem) 0, 100% 50%, calc(100% - 0.75rem) 100%, 0 100%);
+}
+.tram p { margin: 0; }
+.facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem 1rem; padding: 1rem 1.25rem; margin: 0; }
+.facts div { min-width: 0; }
+.facts dt { font: 500 0.6875rem var(--mono); text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+.facts dd { margin: 0; font-family: var(--display); font-weight: 600; font-variant-numeric: tabular-nums; }
+.card footer { margin-top: auto; padding: 0.875rem 1.25rem; border-top: 1px solid var(--line); font-size: 0.9375rem; color: var(--muted); display: grid; gap: 0.375rem; }
+
+/* Historia */
+.story { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 2.5rem; align-items: start; }
+.photos { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+.photo {
+  aspect-ratio: 3 / 4; max-width: 100%; border-radius: 6px; border: 1.5px dashed var(--line); background: var(--surface);
+  display: grid; place-items: center; text-align: center; color: var(--muted); padding: 1rem; font-size: 0.9375rem;
+}
+.photo:first-child { transform: rotate(-1.5deg); }
+.photo:last-child { transform: rotate(1.5deg) translateY(1rem); }
+.story p { max-width: 36rem; margin: 0 0 1rem; }
+.pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+.pair div { border-left: 4px solid var(--blaze); padding-left: 0.875rem; min-width: 0; }
+.pair b { display: block; font-family: var(--display); font-size: 1.125rem; }
+.pair div > span { color: var(--muted); font-size: 0.9375rem; }
+
+/* Articulaciones */
+.joints ul { margin: 0; padding-left: 1.25rem; display: grid; gap: 0.625rem; max-width: 42rem; }
+.joints h3 { font-size: 1.25rem; margin: 2rem 0 0.75rem; }
+.joints p { max-width: 42rem; margin: 0; }
+.note { margin-top: 1.5rem !important; font-size: 0.9375rem; color: var(--muted); }
+
+.foot .wrap { padding-block: 2rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9375rem; }
+
+@media (max-width: 720px) {
+  .hero .wrap, .story { grid-template-columns: minmax(0, 1fr); }
+  .rock { width: 13rem; justify-self: start; }
+  .rock strong { font-size: 2.25rem; }
+  .pair { grid-template-columns: minmax(0, 1fr); }
+  .photo { aspect-ratio: 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .card { transition: transform .2s ease; }
+  .card:hover { transform: translateY(-2px); }
+}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="wrap">
+    <div class="brand sign"><img src="logo.svg" alt="">Morro Gris</div>
+    <div class="lang" role="group" aria-label="Idioma">
+      <button type="button" id="btn-ca" data-lang="ca" aria-pressed="true">CA</button>
+      <button type="button" id="btn-es" data-lang="es" aria-pressed="false">ES</button>
+    </div>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow"><span class="ca">Osona · Montseny · Collsacabra</span><span class="es">Osona · Montseny · Collsacabra</span></p>
+      <h1><span class="ca">Quinze minuts de muntanya <mark>també compten.</mark></span><span class="es">Quince minutos de montaña <mark>también cuentan.</mark></span></h1>
+      <p class="lead"><span class="ca">Rutes curtes, planeres i amb ombra per a gossos grans i per a qui camina al seu costat. A cada fitxa, el tram de 15 minuts que val el viatge.</span><span class="es">Rutas cortas, llanas y con sombra para perros mayores y para quien camina a su lado. En cada ficha, el tramo de 15 minutos que vale el viaje.</span></p>
+    </div>
+    <div class="rock" aria-hidden="true"><i class="w"></i><i class="y"></i><strong class="sign">15'</strong><span class="ca">de camí</span><span class="es">de camino</span></div>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="wrap story">
+      <div class="photos">
+        <div class="photo"><span class="ca">Foto de la Nut</span><span class="es">Foto de Nut</span></div>
+        <div class="photo"><span class="ca">Les nostres passes: sis potes, cap cara</span><span class="es">Nuestros pasos: seis patas, ninguna cara</span></div>
+      </div>
+      <div>
+        <div class="section-head">
+          <h2><span class="ca">Som la Nut i jo</span><span class="es">Somos Nut y yo</span></h2>
+        </div>
+        <p><span class="ca">La Nut té 15 anys, artrosi i el morro cada cop més gris. Jo tinc artritis reumatoide, sense brots des de fa temps. Fem bon tàndem: cap de les dues té pressa, i a les dues ens va bé el mateix.</span><span class="es">Nut tiene 15 años, artrosis y el hocico cada vez más gris. Yo tengo artritis reumatoide, sin brotes desde hace tiempo. Hacemos buen tándem: ninguna de las dos tiene prisa, y a las dos nos sienta bien lo mismo.</span></p>
+        <p><span class="ca">Camins plans, ombra, un lloc per seure i tornar abans que les articulacions es queixin. Cap guia ens ho deia, així que vam començar a apuntar-ho. Aquestes fitxes són per a nosaltres i per a tots els que caminen a aquest ritme.</span><span class="es">Caminos llanos, sombra, un sitio para sentarse y volver antes de que las articulaciones se quejen. Ninguna guía nos lo decía, así que empezamos a apuntarlo. Estas fichas son para nosotras y para todos los que caminan a este ritmo.</span></p>
+        <div class="pair">
+          <div><b>Nut</b><span class="ca">Beagle (més o menys) · 15 anys · artrosi</span><span class="es">Beagle (más o menos) · 15 años · artrosis</span></div>
+          <div><b><span class="ca">Jo</span><span class="es">Yo</span></b><span class="ca">Artritis reumatoide · sense brots</span><span class="es">Artritis reumatoide · sin brotes</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <h2><span class="ca">Com triem les rutes</span><span class="es">Cómo elegimos las rutas</span></h2>
+        <p><span class="ca">Les guies parlen de quilòmetres. Nosaltres mirem altres coses.</span><span class="es">Las guías hablan de kilómetros. Nosotras miramos otras cosas.</span></p>
+      </div>
+      <div class="rules">
+        <div class="rule"><h3 class="sign"><span class="ca">Tram de 15 min</span><span class="es">Tramo de 15 min</span></h3><p><span class="ca">El tros més bonic i planer, a prop del cotxe. Si la ruta és llarga, fem només això.</span><span class="es">El trozo más bonito y llano, cerca del coche. Si la ruta es larga, hacemos solo eso.</span></p></div>
+        <div class="rule"><h3 class="sign"><span class="ca">Terra amable</span><span class="es">Suelo amable</span></h3><p><span class="ca">Pista o sender de terra. Fugim de la pedra solta i dels esglaons.</span><span class="es">Pista o sendero de tierra. Huimos de la piedra suelta y de los escalones.</span></p></div>
+        <div class="rule"><h3 class="sign"><span class="ca">Ombra i aigua</span><span class="es">Sombra y agua</span></h3><p><span class="ca">On hi ha font, riera o estany, i quins mesos fa massa calor.</span><span class="es">Dónde hay fuente, riera o lago, y qué meses hace demasiado calor.</span></p></div>
+        <div class="rule"><h3 class="sign"><span class="ca">Per descansar</span><span class="es">Para descansar</span></h3><p><span class="ca">Bancs per a qui camina amb dues cames i prats per a qui en té quatre.</span><span class="es">Bancos para quien camina con dos piernas y prados para quien tiene cuatro.</span></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="rutes">
+    <div class="wrap">
+      <div class="section-head">
+        <h2><span class="ca">Les rutes</span><span class="es">Las rutas</span></h2>
+        <p><span class="ca">Les marcades "Per comprovar" encara no les hem fet: les dades vénen de guies publicades.</span><span class="es">Las marcadas "Por comprobar" aún no las hemos hecho: los datos vienen de guías publicadas.</span></p>
+      </div>
+      <div class="filters" role="group" aria-label="Filtre">
+        <button type="button" id="f-all" data-filter="all" aria-pressed="true"><span class="ca">Totes</span><span class="es">Todas</span></button>
+        <button type="button" id="f-short" data-filter="short" aria-pressed="false"><span class="ca">Senceres en 15 min</span><span class="es">Enteras en 15 min</span></button>
+        <button type="button" id="f-seva" data-filter="seva" aria-pressed="false"><span class="ca">A prop de Seva</span><span class="es">Cerca de Seva</span></button>
+      </div>
+      <div class="cards" id="cards"></div>
+    </div>
+  </section>
+
+  <section class="joints">
+    <div class="wrap">
+      <div class="section-head">
+        <h2><span class="ca">Articulacions que es queixen</span><span class="es">Articulaciones que se quejan</span></h2>
+        <p><span class="ca">El que fem nosaltres. No som ni veterinàries ni metgesses.</span><span class="es">Lo que hacemos nosotras. No somos ni veterinarias ni médicas.</span></p>
+      </div>
+      <h3><span class="ca">Per al gos</span><span class="es">Para el perro</span></h3>
+      <ul>
+        <li><span class="ca">Passejades curtes i sovint, millor que una de llarga: comença amb 10 minuts, tres cops al dia.</span><span class="es">Paseos cortos y frecuentes, mejor que uno largo: empieza con 10 minutos, tres veces al día.</span> <a href="https://vcahospitals.com/know-your-pet/exercising-dogs-with-osteoarthritis" target="_blank" rel="noopener">VCA</a></li>
+        <li><span class="ca">Terra plana i regular. Allarga el temps setmana a setmana només si no està més rígid.</span><span class="es">Suelo llano y regular. Alarga el tiempo semana a semana solo si no está más rígido.</span> <a href="https://zoetispetcare.com/blog/article/exercises-for-dogs-osteoarthritis" target="_blank" rel="noopener">Zoetis</a></li>
+        <li><span class="ca">Res de pilotes ni arrencades: els girs bruscos fan mal.</span><span class="es">Nada de pelotas ni arrancadas: los giros bruscos duelen.</span></li>
+        <li><span class="ca">L'endemà, observa com s'aixeca. Si coixeja, la sortida va ser massa llarga.</span><span class="es">Al día siguiente, fíjate en cómo se levanta. Si cojea, la salida fue demasiado larga.</span></li>
+      </ul>
+      <h3><span class="ca">Per a qui l'acompanya</span><span class="es">Para quien lo acompaña</span></h3>
+      <p><span class="ca">Si tu també tens artritis o artrosi, qui et diu què et convé és el teu metge o reumatòleg. Nosaltres només marquem a cada fitxa el que ens importa a les dues: si el camí és regular, si hi ha on seure i si es pot tornar al cotxe aviat.</span><span class="es">Si tú también tienes artritis o artrosis, quien te dice qué te conviene es tu médico o reumatólogo. Nosotras solo marcamos en cada ficha lo que nos importa a las dos: si el camino es regular, si hay dónde sentarse y si se puede volver pronto al coche.</span></p>
+      <p class="note"><span class="ca">Pregunta al veterinari quants minuts pot caminar el teu gos abans de sortir.</span><span class="es">Pregunta al veterinario cuántos minutos puede caminar tu perro antes de salir.</span></p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span><span class="sign">Morro Gris</span> · <span class="ca">Rutes per a gossos grans</span><span class="es">Rutas para perros mayores</span></span>
+    <span>Instagram: @morrogris · <a href="mailto:morrogris.rutes@gmail.com">morrogris.rutes@gmail.com</a></span>
+  </div>
+</footer>
+
+<script>
+// Datos de las rutas. Cambia status a "ok" cuando la hayas medido en persona.
+const ROUTES = [
+  { id: "cingle", seva: true, short: true, status: "pending",
+    name: { ca: "Passeig del Cingle", es: "Passeig del Cingle" }, zone: "Tavertet · Collsacabra",
+    tram: { ca: "Sencer: uns 300 m arran del cingle, amb vistes al pantà de Sau.", es: "Entero: unos 300 m junto al cingle, con vistas al pantano de Sau." },
+    km: "~0,3 km", gain: "~0 m",
+    shade: { ca: "Per comprovar", es: "Por comprobar" }, water: { ca: "Per comprovar", es: "Por comprobar" },
+    note: { ca: "Sempre lligada: hi ha precipici.", es: "Siempre atada: hay precipicio." },
+    src: "https://www.mypacer.com/routes/oi49iq/passeig-del-cingle-walking-and-running-trail-tavertet-catalunya" },
+  { id: "frare", seva: true, short: true, status: "pending",
+    name: { ca: "Font del Frare", es: "Font del Frare" }, zone: "Montseny · Viladrau",
+    tram: { ca: "Probablement sencer: és un itinerari adaptat, circular i gairebé pla.", es: "Probablemente entero: es un itinerario adaptado, circular y casi llano." },
+    km: { ca: "Per mesurar", es: "Por medir" }, gain: { ca: "Gairebé pla", es: "Casi llano" },
+    shade: { ca: "Per comprovar", es: "Por comprobar" }, water: { ca: "Font", es: "Fuente" },
+    note: { ca: "Gos lligat a tot el Parc del Montseny.", es: "Perro atado en todo el Parque del Montseny." },
+    src: "https://www.escapadaambnens.com/activitat/1052/la-font-del-frare-lexcursio-mes-curta-del-montseny" },
+  { id: "riberes", seva: true, short: false, status: "pending",
+    name: { ca: "Riberes de Vic", es: "Riberes de Vic" }, zone: "Vic · riu Mèder",
+    tram: { ca: "Un o dos dels 13 trams, a tocar del riu.", es: "Uno o dos de los 13 tramos, junto al río." },
+    km: "~2 km", gain: { ca: "Pla", es: "Llano" },
+    shade: { ca: "Per comprovar", es: "Por comprobar" }, water: { ca: "Riu", es: "Río" },
+    note: { ca: "Urbà: bo per als dies que no estem per a gaire.", es: "Urbano: bueno para los días en que no estamos para mucho." },
+    src: "https://www.catalanbms.org/es/itineraris/244/" },
+  { id: "viladrau", seva: true, short: false, status: "pending",
+    name: { ca: "Riera i ponts de Viladrau", es: "Riera y puentes de Viladrau" }, zone: "Montseny · Viladrau",
+    tram: { ca: "15 minuts vora la riera, des de l'Hotel Bofill.", es: "15 minutos junto a la riera, desde el Hotel Bofill." },
+    km: "3,5 km", gain: { ca: "Per mesurar", es: "Por medir" },
+    shade: { ca: "Per comprovar", es: "Por comprobar" }, water: { ca: "Riera", es: "Riera" },
+    note: { ca: "La volta sencera, millor sense ella.", es: "La vuelta entera, mejor sin ella." },
+    src: "https://parcs.diba.cat/documents/10344/90157373/p03d217.pdf/" },
+  { id: "seva", seva: true, short: false, status: "pending",
+    name: { ca: "Santa Maria de Seva – Molí del Sors", es: "Santa Maria de Seva – Molí del Sors" }, zone: "Seva",
+    tram: { ca: "Un tram curt sortint del poble.", es: "Un tramo corto saliendo del pueblo." },
+    km: "4,4 km", gain: "~80 m",
+    shade: { ca: "Per comprovar", es: "Por comprobar" }, water: { ca: "Font a la plaça", es: "Fuente en la plaza" },
+    note: { ca: "La volta sencera, millor sense ella.", es: "La vuelta entera, mejor sin ella." },
+    src: "https://blog.komoot.de/guide/1574084/hiking-around-seva" },
+  { id: "calma", seva: true, short: false, status: "pending",
+    name: { ca: "Pla de la Calma", es: "Pla de la Calma" }, zone: "Montseny · Collformic",
+    tram: { ca: "Els primers 10-15 minuts des de Collformic, a la primavera o la tardor.", es: "Los primeros 10-15 minutos desde Collformic, en primavera u otoño." },
+    km: "14,8 km", gain: "~320 m",
+    shade: { ca: "Poca", es: "Poca" }, water: { ca: "Per comprovar", es: "Por comprobar" },
+    note: { ca: "Pot haver-hi bestiar. A l'hivern hi fa fred.", es: "Puede haber ganado. En invierno hace frío." },
+    src: "https://www.komoot.com/smarttour/6956803" },
+  { id: "fageda", seva: false, short: false, status: "pending",
+    name: { ca: "Fageda d'en Jordà", es: "Fageda d'en Jordà" }, zone: "Garrotxa",
+    tram: { ca: "L'inici del camí Joan Maragall, des de Can Serra.", es: "El inicio del camino Joan Maragall, desde Can Serra." },
+    km: "1,5 km", gain: { ca: "Gairebé pla", es: "Casi llano" },
+    shade: { ca: "Total", es: "Total" }, water: { ca: "Per comprovar", es: "Por comprobar" },
+    note: { ca: "Preciosa a la tardor.", es: "Preciosa en otoño." },
+    src: "https://www.escapadaambnens.com/activitat/453/la-fageda-den-jorda-un-passeig-magic-per-fer-en-familia/" },
+  { id: "santafe", seva: false, short: false, status: "pending",
+    name: { ca: "Pantà de Santa Fe", es: "Pantano de Santa Fe" }, zone: "Montseny",
+    tram: { ca: "La riba del pantà, sortint de Can Casades.", es: "La orilla del pantano, saliendo de Can Casades." },
+    km: "~2,6 km", gain: "~70 m",
+    shade: { ca: "Molta", es: "Mucha" }, water: { ca: "Pantà", es: "Pantano" },
+    note: { ca: "Gos lligat: ja hi ha multes.", es: "Perro atado: ya hay multas." },
+    src: "https://blog.komoot.es/smarttour/e1358581950/santa-fe-reservoir-loop" }
+];
+
+const T = {
+  ca: { pending: "Per comprovar", ok: "Comprovada", tram: "→ Tram de 15 min", km: "Distància", gain: "Desnivell", shade: "Ombra", water: "Aigua", src: "Font de les dades" },
+  es: { pending: "Por comprobar", ok: "Comprobada", tram: "→ Tramo de 15 min", km: "Distancia", gain: "Desnivel", shade: "Sombra", water: "Agua", src: "Fuente de los datos" }
+};
+
+let lang = "ca", filter = "all";
+const pick = v => (v && typeof v === "object") ? v[lang] : v;
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+function render() {
+  const t = T[lang];
+  const list = ROUTES.filter(r => filter === "all" || (filter === "short" && r.short) || (filter === "seva" && r.seva));
+  document.getElementById("cards").innerHTML = list.map(r => `
+    <article class="card">
+      <header>
+        <span class="zone">${esc(r.zone)}</span>
+        <h3>${esc(pick(r.name))}</h3>
+        <span class="badge${r.status === "ok" ? " ok" : ""}">${r.status === "ok" ? t.ok : t.pending}</span>
+      </header>
+      <div class="tram"><b>${t.tram}</b><p>${esc(pick(r.tram))}</p></div>
+      <dl class="facts">
+        <div><dt>${t.km}</dt><dd>${esc(pick(r.km))}</dd></div>
+        <div><dt>${t.gain}</dt><dd>${esc(pick(r.gain))}</dd></div>
+        <div><dt>${t.shade}</dt><dd>${esc(pick(r.shade))}</dd></div>
+        <div><dt>${t.water}</dt><dd>${esc(pick(r.water))}</dd></div>
+      </dl>
+      <footer><span>${esc(pick(r.note))}</span><a href="${esc(r.src)}" target="_blank" rel="noopener">${t.src}</a></footer>
+    </article>`).join("");
+}
+
+function setLang(l) {
+  lang = l;
+  document.documentElement.lang = l;
+  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === l)));
+  try { localStorage.setItem("mg-lang", l); } catch (e) {}
+  render();
+}
+
+document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
+document.querySelectorAll(".filters button").forEach(b => b.addEventListener("click", () => {
+  filter = b.dataset.filter;
+  document.querySelectorAll(".filters button").forEach(x => x.setAttribute("aria-pressed", String(x === b)));
+  render();
+}));
+
+let saved = null;
+try { saved = localStorage.getItem("mg-lang"); } catch (e) {}
+const browser = (navigator.language || "").toLowerCase();
+setLang(saved || (browser.startsWith("es") ? "es" : "ca"));
+</script>
+</body>
+</html>
