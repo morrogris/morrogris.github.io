@@ -65,7 +65,7 @@ h1, h2, h3 { font-family: var(--display); line-height: 1.05; text-wrap: balance;
 .hero .wrap { display: grid; gap: 2.5rem; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: center; }
 .eyebrow { font: 500 0.8125rem var(--mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin: 0 0 1.25rem; }
 .hero h1 { font-size: clamp(2.5rem, 6.5vw, 4.5rem); font-weight: 800; letter-spacing: -0.01em; }
-.hero h1 mark { background: linear-gradient(transparent 58%, var(--blaze) 58% 92%, transparent 92%); color: inherit; padding: 0 0.1em; }
+.hero h1 mark { background: linear-gradient(transparent 82%, var(--blaze) 82% 98%, transparent 98%); color: inherit; padding: 0 0.05em; }
 .hero p.lead { font-size: 1.25rem; max-width: 33rem; margin: 1.5rem 0 0; }
 /* Roca pintada con la marca de sendero */
 .rock {
@@ -129,8 +129,7 @@ main section { padding-block: 3.5rem; border-top: 1px solid var(--line); }
   aspect-ratio: 3 / 4; max-width: 100%; border-radius: 6px; border: 1.5px dashed var(--line); background: var(--surface);
   display: grid; place-items: center; text-align: center; color: var(--muted); padding: 1rem; font-size: 0.9375rem;
 }
-.photo:first-child { transform: rotate(-1.5deg); }
-.photo:last-child { transform: rotate(1.5deg) translateY(1rem); }
+.story .photo { transform: rotate(-1.5deg); }
 .story p { max-width: 36rem; margin: 0 0 1rem; }
 .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.5rem; }
 .pair div { border-left: 4px solid var(--blaze); padding-left: 0.875rem; min-width: 0; }
@@ -184,19 +183,15 @@ main section { padding-block: 3.5rem; border-top: 1px solid var(--line); }
 <main>
   <section>
     <div class="wrap story">
-      <div class="photos">
-        <div class="photo"><span class="ca">Foto de la Nut</span><span class="es">Foto de Nut</span></div>
-        <div class="photo"><span class="ca">Les nostres passes: sis potes, cap cara</span><span class="es">Nuestros pasos: seis patas, ninguna cara</span></div>
-      </div>
+      <div class="photo"><span class="ca">Foto de la Nut</span><span class="es">Foto de Nut</span></div>
       <div>
         <div class="section-head">
-          <h2><span class="ca">Som la Nut i jo</span><span class="es">Somos Nut y yo</span></h2>
+          <h2><span class="ca">Aquesta és la Nut</span><span class="es">Esta es Nut</span></h2>
         </div>
-        <p><span class="ca">La Nut té 15 anys, artrosi i el morro cada cop més gris. Jo tinc artritis reumatoide, sense brots des de fa temps. Fem bon tàndem: cap de les dues té pressa, i a les dues ens va bé el mateix.</span><span class="es">Nut tiene 15 años, artrosis y el hocico cada vez más gris. Yo tengo artritis reumatoide, sin brotes desde hace tiempo. Hacemos buen tándem: ninguna de las dos tiene prisa, y a las dos nos sienta bien lo mismo.</span></p>
-        <p><span class="ca">Camins plans, ombra, un lloc per seure i tornar abans que les articulacions es queixin. Cap guia ens ho deia, així que vam començar a apuntar-ho. Aquestes fitxes són per a nosaltres i per a tots els que caminen a aquest ritme.</span><span class="es">Caminos llanos, sombra, un sitio para sentarse y volver antes de que las articulaciones se quejen. Ninguna guía nos lo decía, así que empezamos a apuntarlo. Estas fichas son para nosotras y para todos los que caminan a este ritmo.</span></p>
+        <p><span class="ca">Té 15 anys, artrosi i el morro cada cop més gris. Ja no fa cims, però encara vol olorar el bosc, trepitjar fulles i estirar-se al sol.</span><span class="es">Tiene 15 años, artrosis y el hocico cada vez más gris. Ya no hace cumbres, pero todavía quiere oler el bosque, pisar hojas y tumbarse al sol.</span></p>
+        <p><span class="ca">Buscàvem llocs on portar-la sense que patís, i cap guia deia el que necessitàvem: on és pla, on hi ha ombra, on pot beure i on pot descansar. Així que vam començar a apuntar-ho. Aquestes fitxes són per a ella i per a tots els gossos amb el morro gris.</span><span class="es">Buscábamos sitios donde llevarla sin que sufriera, y ninguna guía decía lo que necesitábamos: dónde es llano, dónde hay sombra, dónde puede beber y dónde puede descansar. Así que empezamos a apuntarlo. Estas fichas son para ella y para todos los perros con el hocico gris.</span></p>
         <div class="pair">
           <div><b>Nut</b><span class="ca">Beagle (més o menys) · 15 anys · artrosi</span><span class="es">Beagle (más o menos) · 15 años · artrosis</span></div>
-          <div><b><span class="ca">Jo</span><span class="es">Yo</span></b><span class="ca">Artritis reumatoide · sense brots</span><span class="es">Artritis reumatoide · sin brotes</span></div>
         </div>
       </div>
     </div>
@@ -236,7 +231,7 @@ main section { padding-block: 3.5rem; border-top: 1px solid var(--line); }
     <div class="wrap">
       <div class="section-head">
         <h2><span class="ca">Articulacions que es queixen</span><span class="es">Articulaciones que se quejan</span></h2>
-        <p><span class="ca">El que fem nosaltres. No som ni veterinàries ni metgesses.</span><span class="es">Lo que hacemos nosotras. No somos ni veterinarias ni médicas.</span></p>
+        <p><span class="ca">La Nut en té. Això és el que recomanen els veterinaris; nosaltres no ho som.</span><span class="es">Nut la tiene. Esto es lo que recomiendan los veterinarios; nosotros no lo somos.</span></p>
       </div>
       <h3><span class="ca">Per al gos</span><span class="es">Para el perro</span></h3>
       <ul>
@@ -246,7 +241,7 @@ main section { padding-block: 3.5rem; border-top: 1px solid var(--line); }
         <li><span class="ca">L'endemà, observa com s'aixeca. Si coixeja, la sortida va ser massa llarga.</span><span class="es">Al día siguiente, fíjate en cómo se levanta. Si cojea, la salida fue demasiado larga.</span></li>
       </ul>
       <h3><span class="ca">Per a qui l'acompanya</span><span class="es">Para quien lo acompaña</span></h3>
-      <p><span class="ca">Si tu també tens artritis o artrosi, qui et diu què et convé és el teu metge o reumatòleg. Nosaltres només marquem a cada fitxa el que ens importa a les dues: si el camí és regular, si hi ha on seure i si es pot tornar al cotxe aviat.</span><span class="es">Si tú también tienes artritis o artrosis, quien te dice qué te conviene es tu médico o reumatólogo. Nosotras solo marcamos en cada ficha lo que nos importa a las dos: si el camino es regular, si hay dónde sentarse y si se puede volver pronto al coche.</span></p>
+      <p><span class="ca">Si tu també tens les articulacions delicades, a cada fitxa marquem si el camí és regular, si hi ha on seure i si es pot tornar al cotxe aviat. Què et convé a tu t'ho diu el teu metge.</span><span class="es">Si tú también tienes las articulaciones delicadas, en cada ficha marcamos si el camino es regular, si hay dónde sentarse y si se puede volver pronto al coche. Qué te conviene a ti te lo dice tu médico.</span></p>
       <p class="note"><span class="ca">Pregunta al veterinari quants minuts pot caminar el teu gos abans de sortir.</span><span class="es">Pregunta al veterinario cuántos minutos puede caminar tu perro antes de salir.</span></p>
     </div>
   </section>
