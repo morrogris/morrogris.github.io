@@ -216,7 +216,7 @@ main section { padding-block: 3.5rem; border-top: 1px solid var(--line); }
     <div class="wrap">
       <div class="section-head">
         <h2><span class="ca">Les rutes</span><span class="es">Las rutas</span></h2>
-        <p><span class="ca">Les marcades "Per comprovar" encara no les hem fet: les dades vénen de guies publicades.</span><span class="es">Las marcadas "Por comprobar" aún no las hemos hecho: los datos vienen de guías publicadas.</span></p>
+        <p><span class="ca">Les marcades "Per comprovar" encara no les hem fet: les dades vénen de guies publicades. A cada fitxa indiquem la normativa del lloc; com anar-hi, ho decideix cadascú.</span><span class="es">Las marcadas "Por comprobar" aún no las hemos hecho: los datos vienen de guías publicadas. En cada ficha indicamos la normativa del lugar; cómo ir, lo decide cada uno.</span></p>
       </div>
       <div class="filters" role="group" aria-label="Filtre">
         <button type="button" id="f-all" data-filter="all" aria-pressed="true"><span class="ca">Totes</span><span class="es">Todas</span></button>
@@ -262,14 +262,14 @@ const ROUTES = [
     tram: { ca: "Sencer: uns 300 m arran del cingle, amb vistes al pantà de Sau.", es: "Entero: unos 300 m junto al cingle, con vistas al pantano de Sau." },
     km: "~0,3 km", gain: "~0 m",
     shade: { ca: "Per comprovar", es: "Por comprobar" }, water: { ca: "Per comprovar", es: "Por comprobar" },
-    note: { ca: "Sempre lligada: hi ha precipici.", es: "Siempre atada: hay precipicio." },
+    note: { ca: "Passeig arran de cingle: hi ha precipici.", es: "Paseo junto al cingle: hay precipicio." },
     src: "https://www.mypacer.com/routes/oi49iq/passeig-del-cingle-walking-and-running-trail-tavertet-catalunya" },
   { id: "frare", seva: true, short: true, status: "pending",
     name: { ca: "Font del Frare", es: "Font del Frare" }, zone: "Montseny · Viladrau",
     tram: { ca: "Probablement sencer: és un itinerari adaptat, circular i gairebé pla.", es: "Probablemente entero: es un itinerario adaptado, circular y casi llano." },
     km: { ca: "Per mesurar", es: "Por medir" }, gain: { ca: "Gairebé pla", es: "Casi llano" },
     shade: { ca: "Per comprovar", es: "Por comprobar" }, water: { ca: "Font", es: "Fuente" },
-    note: { ca: "Gos lligat a tot el Parc del Montseny.", es: "Perro atado en todo el Parque del Montseny." },
+    note: { ca: "Normativa: al Parc del Montseny, gos lligat.", es: "Normativa: en el Parque del Montseny, perro atado." },
     src: "https://www.escapadaambnens.com/activitat/1052/la-font-del-frare-lexcursio-mes-curta-del-montseny" },
   { id: "riberes", seva: true, short: false, status: "pending",
     name: { ca: "Riberes de Vic", es: "Riberes de Vic" }, zone: "Vic · riu Mèder",
@@ -311,13 +311,13 @@ const ROUTES = [
     tram: { ca: "La riba del pantà, sortint de Can Casades.", es: "La orilla del pantano, saliendo de Can Casades." },
     km: "~2,6 km", gain: "~70 m",
     shade: { ca: "Molta", es: "Mucha" }, water: { ca: "Pantà", es: "Pantano" },
-    note: { ca: "Gos lligat: ja hi ha multes.", es: "Perro atado: ya hay multas." },
+    note: { ca: "Normativa: al Parc del Montseny, gos lligat (hi ha hagut multes).", es: "Normativa: en el Parque del Montseny, perro atado (ha habido multas)." },
     src: "https://blog.komoot.es/smarttour/e1358581950/santa-fe-reservoir-loop" }
 ];
 
 const T = {
-  ca: { pending: "Per comprovar", ok: "Comprovada", tram: "→ Tram de 15 min", km: "Distància", gain: "Desnivell", shade: "Ombra", water: "Aigua", src: "Font de les dades" },
-  es: { pending: "Por comprobar", ok: "Comprobada", tram: "→ Tramo de 15 min", km: "Distancia", gain: "Desnivel", shade: "Sombra", water: "Agua", src: "Fuente de los datos" }
+  ca: { pending: "Per comprovar", ok: "Comprovada", tram: "→ Tram de 15 min", free: "Com anar-hi, ho decideix cadascú.", km: "Distància", gain: "Desnivell", shade: "Ombra", water: "Aigua", src: "Font de les dades" },
+  es: { pending: "Por comprobar", ok: "Comprobada", tram: "→ Tramo de 15 min", free: "Cómo ir, lo decide cada uno.", km: "Distancia", gain: "Desnivel", shade: "Sombra", water: "Agua", src: "Fuente de los datos" }
 };
 
 let lang = "ca", filter = "all";
@@ -341,7 +341,7 @@ function render() {
         <div><dt>${t.shade}</dt><dd>${esc(pick(r.shade))}</dd></div>
         <div><dt>${t.water}</dt><dd>${esc(pick(r.water))}</dd></div>
       </dl>
-      <footer><span>${esc(pick(r.note))}</span><a href="${esc(r.src)}" target="_blank" rel="noopener">${t.src}</a></footer>
+      <footer><span>${esc(pick(r.note))} ${t.free}</span><a href="${esc(r.src)}" target="_blank" rel="noopener">${t.src}</a></footer>
     </article>`).join("");
 }
 
