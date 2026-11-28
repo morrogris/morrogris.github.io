@@ -216,7 +216,7 @@ main section { padding-block: 3.5rem; border-top: 1px solid var(--line); }
     <div class="wrap">
       <div class="section-head">
         <h2><span class="ca">Les rutes</span><span class="es">Las rutas</span></h2>
-        <p><span class="ca">Les marcades "Per comprovar" encara no les hem fet: les dades vénen de guies publicades. A cada fitxa indiquem la normativa del lloc; com anar-hi, ho decideix cadascú.</span><span class="es">Las marcadas "Por comprobar" aún no las hemos hecho: los datos vienen de guías publicadas. En cada ficha indicamos la normativa del lugar; cómo ir, lo decide cada uno.</span></p>
+        <p><span class="ca">Les marcades "Per comprovar" encara no les hem fet: les dades vénen de guies publicades. A cada fitxa indiquem la normativa del lloc.</span><span class="es">Las marcadas "Por comprobar" aún no las hemos hecho: los datos vienen de guías publicadas. En cada ficha indicamos la normativa del lugar.</span></p>
       </div>
       <div class="filters" role="group" aria-label="Filtre">
         <button type="button" id="f-all" data-filter="all" aria-pressed="true"><span class="ca">Totes</span><span class="es">Todas</span></button>
@@ -262,14 +262,14 @@ const ROUTES = [
     tram: { ca: "Sencer: uns 300 m arran del cingle, amb vistes al pantà de Sau.", es: "Entero: unos 300 m junto al cingle, con vistas al pantano de Sau." },
     km: "~0,3 km", gain: "~0 m",
     shade: { ca: "Per comprovar", es: "Por comprobar" }, water: { ca: "Per comprovar", es: "Por comprobar" },
-    note: { ca: "Passeig arran de cingle: hi ha precipici.", es: "Paseo junto al cingle: hay precipicio." },
+    note: { ca: "Atenció: passeig arran de cingle, hi ha precipici. Millor portar el gos lligat o molt vigilat.", es: "Atención: paseo junto al cingle, hay precipicio. Mejor llevar el perro atado o muy vigilado." },
     src: "https://www.mypacer.com/routes/oi49iq/passeig-del-cingle-walking-and-running-trail-tavertet-catalunya" },
   { id: "frare", seva: true, short: true, status: "pending",
     name: { ca: "Font del Frare", es: "Font del Frare" }, zone: "Montseny · Viladrau",
     tram: { ca: "Probablement sencer: és un itinerari adaptat, circular i gairebé pla.", es: "Probablemente entero: es un itinerario adaptado, circular y casi llano." },
     km: { ca: "Per mesurar", es: "Por medir" }, gain: { ca: "Gairebé pla", es: "Casi llano" },
     shade: { ca: "Per comprovar", es: "Por comprobar" }, water: { ca: "Font", es: "Fuente" },
-    note: { ca: "Normativa: al Parc del Montseny, gos lligat.", es: "Normativa: en el Parque del Montseny, perro atado." },
+    note: { ca: "Normativa: al Parc del Montseny, gos lligat. Com anar-hi, ho decideix cadascú.", es: "Normativa: en el Parque del Montseny, perro atado. Cómo ir, lo decide cada uno." },
     src: "https://www.escapadaambnens.com/activitat/1052/la-font-del-frare-lexcursio-mes-curta-del-montseny" },
   { id: "riberes", seva: true, short: false, status: "pending",
     name: { ca: "Riberes de Vic", es: "Riberes de Vic" }, zone: "Vic · riu Mèder",
@@ -297,7 +297,7 @@ const ROUTES = [
     tram: { ca: "Els primers 10-15 minuts des de Collformic, a la primavera o la tardor.", es: "Los primeros 10-15 minutos desde Collformic, en primavera u otoño." },
     km: "14,8 km", gain: "~320 m",
     shade: { ca: "Poca", es: "Poca" }, water: { ca: "Per comprovar", es: "Por comprobar" },
-    note: { ca: "Pot haver-hi bestiar. A l'hivern hi fa fred.", es: "Puede haber ganado. En invierno hace frío." },
+    note: { ca: "Pot haver-hi bestiar. A l'hivern hi fa fred. Normativa: al Parc del Montseny, gos lligat. Com anar-hi, ho decideix cadascú.", es: "Puede haber ganado. En invierno hace frío. Normativa: en el Parque del Montseny, perro atado. Cómo ir, lo decide cada uno." },
     src: "https://www.komoot.com/smarttour/6956803" },
   { id: "fageda", seva: false, short: false, status: "pending",
     name: { ca: "Fageda d'en Jordà", es: "Fageda d'en Jordà" }, zone: "Garrotxa",
@@ -311,13 +311,13 @@ const ROUTES = [
     tram: { ca: "La riba del pantà, sortint de Can Casades.", es: "La orilla del pantano, saliendo de Can Casades." },
     km: "~2,6 km", gain: "~70 m",
     shade: { ca: "Molta", es: "Mucha" }, water: { ca: "Pantà", es: "Pantano" },
-    note: { ca: "Normativa: al Parc del Montseny, gos lligat (hi ha hagut multes).", es: "Normativa: en el Parque del Montseny, perro atado (ha habido multas)." },
+    note: { ca: "Normativa: al Parc del Montseny, gos lligat (hi ha hagut multes). Com anar-hi, ho decideix cadascú.", es: "Normativa: en el Parque del Montseny, perro atado (ha habido multas). Cómo ir, lo decide cada uno." },
     src: "https://blog.komoot.es/smarttour/e1358581950/santa-fe-reservoir-loop" }
 ];
 
 const T = {
-  ca: { pending: "Per comprovar", ok: "Comprovada", tram: "→ Tram de 15 min", free: "Com anar-hi, ho decideix cadascú.", km: "Distància", gain: "Desnivell", shade: "Ombra", water: "Aigua", src: "Font de les dades" },
-  es: { pending: "Por comprobar", ok: "Comprobada", tram: "→ Tramo de 15 min", free: "Cómo ir, lo decide cada uno.", km: "Distancia", gain: "Desnivel", shade: "Sombra", water: "Agua", src: "Fuente de los datos" }
+  ca: { pending: "Per comprovar", ok: "Comprovada", tram: "→ Tram de 15 min", km: "Distància", gain: "Desnivell", shade: "Ombra", water: "Aigua", src: "Font de les dades" },
+  es: { pending: "Por comprobar", ok: "Comprobada", tram: "→ Tramo de 15 min", km: "Distancia", gain: "Desnivel", shade: "Sombra", water: "Agua", src: "Fuente de los datos" }
 };
 
 let lang = "ca", filter = "all";
@@ -341,7 +341,7 @@ function render() {
         <div><dt>${t.shade}</dt><dd>${esc(pick(r.shade))}</dd></div>
         <div><dt>${t.water}</dt><dd>${esc(pick(r.water))}</dd></div>
       </dl>
-      <footer><span>${esc(pick(r.note))} ${t.free}</span><a href="${esc(r.src)}" target="_blank" rel="noopener">${t.src}</a></footer>
+      <footer><span>${esc(pick(r.note))}</span><a href="${esc(r.src)}" target="_blank" rel="noopener">${t.src}</a></footer>
     </article>`).join("");
 }
 
