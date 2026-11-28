@@ -130,6 +130,7 @@ main section { padding-block: 3.5rem; border-top: 1px solid var(--line); }
   display: grid; place-items: center; text-align: center; color: var(--muted); padding: 1rem; font-size: 0.9375rem;
 }
 .story .photo { transform: rotate(-1.5deg); }
+.photo-img { display: block; width: 100%; height: auto; padding: 0; border: 0; object-fit: cover; box-shadow: 0 6px 18px rgb(0 0 0 / 0.18); }
 .story p { max-width: 36rem; margin: 0 0 1rem; }
 .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 1.5rem; }
 .pair div { border-left: 4px solid var(--blaze); padding-left: 0.875rem; min-width: 0; }
@@ -186,7 +187,7 @@ main section { padding-block: 3.5rem; border-top: 1px solid var(--line); }
 <main>
   <section>
     <div class="wrap story">
-      <div class="photo"><span class="ca">Foto de la Nut</span><span class="es">Foto de Nut</span></div>
+      <img class="photo photo-img" src="nut.jpg" width="900" height="1200" alt="Nut">
       <div>
         <div class="section-head">
           <h2><span class="ca">Aquesta és la Nut</span><span class="es">Esta es Nut</span></h2>
