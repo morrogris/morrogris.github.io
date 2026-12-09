@@ -78,7 +78,7 @@ h1, h2, h3 { font-family: var(--display); line-height: 1.05; text-wrap: balance;
 .rock i.w { background: var(--paint); }
 .rock i.y { background: var(--blaze); }
 .rock strong { margin-top: 0.75rem; font-size: 2.75rem; line-height: 1; color: var(--ink); }
-.rock span { font: 500 0.75rem var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink); }
+.rock span { font: 500 0.75rem var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink); text-align: center; max-width: 8rem; }
 
 main section { padding-block: 3.5rem; border-top: 1px solid var(--line); }
 .section-head { display: grid; gap: 0.75rem; margin-bottom: 2.25rem; max-width: 42rem; }
@@ -144,6 +144,9 @@ main section { padding-block: 3.5rem; border-top: 1px solid var(--line); }
 .letter-body { max-width: 38rem; }
 .letter-body p { margin: 0 0 1.125rem; font-size: 1.0625rem; line-height: 1.7; }
 .letter-body p.last { margin-top: 1.75rem; font-family: var(--display); font-weight: 800; font-size: clamp(1.25rem, 3vw, 1.625rem); line-height: 1.3; border-left: 4px solid var(--blaze); padding-left: 0.875rem; }
+.gallery { display: flex; gap: 0.5rem; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 0.25rem; }
+.gallery a { flex: 0 0 72%; scroll-snap-align: start; }
+.gallery img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 4px; }
 .note { margin-top: 1.5rem !important; font-size: 0.9375rem; color: var(--muted); }
 
 .foot .wrap { padding-block: 2rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9375rem; }
@@ -177,10 +180,10 @@ main section { padding-block: 3.5rem; border-top: 1px solid var(--line); }
   <div class="wrap">
     <div>
       <p class="eyebrow"><span class="ca">Osona · Montseny · Collsacabra</span><span class="es">Osona · Montseny · Collsacabra</span></p>
-      <h1><span class="ca">Quinze minuts de muntanya <mark>també compten.</mark></span><span class="es">Quince minutos de montaña <mark>también cuentan.</mark></span></h1>
-      <p class="lead"><span class="ca">Rutes planeres i amb ombra per a gossos grans i per a qui camina al seu costat. A cada fitxa, el tram de 15 minuts per als dies dolents i, si en vol més, fins on continua pla.</span><span class="es">Rutas llanas y con sombra para perros mayores y para quien camina a su lado. En cada ficha, el tramo de 15 minutos para los días malos y, si pide más, hasta dónde sigue llano.</span></p>
+      <h1><span class="ca">Fins on sigui pla. <mark>Al seu ritme.</mark></span><span class="es">Hasta donde sea llano. <mark>A su ritmo.</mark></span></h1>
+      <p class="lead"><span class="ca">Rutes planeres i amb ombra per a gossos grans i per a qui camina al seu costat. A cada fitxa, fins on continua pla i on cal donar la volta.</span><span class="es">Rutas llanas y con sombra para perros mayores y para quien camina a su lado. En cada ficha, hasta dónde sigue llano y dónde dar la vuelta.</span></p>
     </div>
-    <div class="rock" aria-hidden="true"><i class="w"></i><i class="y"></i><strong class="sign">15'</strong><span class="ca">de camí</span><span class="es">de camino</span></div>
+    <div class="rock" aria-hidden="true"><i class="w"></i><i class="y"></i><strong class="sign">0</strong><span class="ca">metres de desnivell</span><span class="es">metros de desnivel</span></div>
   </div>
 </header>
 
@@ -227,8 +230,7 @@ main section { padding-block: 3.5rem; border-top: 1px solid var(--line); }
         <p><span class="ca">Les guies parlen de quilòmetres. Nosaltres mirem altres coses.</span><span class="es">Las guías hablan de kilómetros. Nosotras miramos otras cosas.</span></p>
       </div>
       <div class="rules">
-        <div class="rule"><h3 class="sign"><span class="ca">Tram de 15 min</span><span class="es">Tramo de 15 min</span></h3><p><span class="ca">El tros més planer i segur, a prop del cotxe. Per als dies que no està per a gaire.</span><span class="es">El trozo más llano y seguro, cerca del coche. Para los días en que no está para mucho.</span></p></div>
-        <div class="rule"><h3 class="sign"><span class="ca">Si en vol més</span><span class="es">Si pide más</span></h3><p><span class="ca">Marquem fins on continua pla i on comencen les pujades o els esglaons. Allà es dona la volta.</span><span class="es">Marcamos hasta dónde sigue llano y dónde empiezan las cuestas o los escalones. Ahí se da la vuelta.</span></p></div>
+        <div class="rule"><h3 class="sign"><span class="ca">Fins on és pla</span><span class="es">Hasta dónde es llano</span></h3><p><span class="ca">Marquem on comencen les pujades o els esglaons. Allà es dona la volta, o abans si ho demana ella.</span><span class="es">Marcamos dónde empiezan las cuestas o los escalones. Ahí se da la vuelta, o antes si lo pide ella.</span></p></div>
         <div class="rule"><h3 class="sign"><span class="ca">Terra amable</span><span class="es">Suelo amable</span></h3><p><span class="ca">Pista o sender de terra. Fugim de la pedra solta i dels esglaons.</span><span class="es">Pista o sendero de tierra. Huimos de la piedra suelta y de los escalones.</span></p></div>
         <div class="rule"><h3 class="sign"><span class="ca">Ombra i aigua</span><span class="es">Sombra y agua</span></h3><p><span class="ca">On hi ha font, riera o estany, i quins mesos fa massa calor.</span><span class="es">Dónde hay fuente, riera o lago, y qué meses hace demasiado calor.</span></p></div>
         <div class="rule"><h3 class="sign"><span class="ca">Per descansar</span><span class="es">Para descansar</span></h3><p><span class="ca">Bancs per a qui camina amb dues cames i prats per a qui en té quatre.</span><span class="es">Bancos para quien camina con dos piernas y prados para quien tiene cuatro.</span></p></div>
@@ -244,7 +246,7 @@ main section { padding-block: 3.5rem; border-top: 1px solid var(--line); }
       </div>
       <div class="filters" role="group" aria-label="Filtre">
         <button type="button" id="f-all" data-filter="all" aria-pressed="true"><span class="ca">Totes</span><span class="es">Todas</span></button>
-        <button type="button" id="f-short" data-filter="short" aria-pressed="false"><span class="ca">Senceres en 15 min</span><span class="es">Enteras en 15 min</span></button>
+        <button type="button" id="f-short" data-filter="short" aria-pressed="false"><span class="ca">Curtes i planes</span><span class="es">Cortas y llanas</span></button>
         <button type="button" id="f-seva" data-filter="seva" aria-pressed="false"><span class="ca">A prop de Seva</span><span class="es">Cerca de Seva</span></button>
       </div>
       <div class="cards" id="cards"></div>
@@ -281,6 +283,29 @@ main section { padding-block: 3.5rem; border-top: 1px solid var(--line); }
 <script>
 // Datos de las rutas. Cambia status a "ok" cuando la hayas medido en persona.
 const ROUTES = [
+  { id: "escala", seva: false, short: false, status: "ok",
+    name: { ca: "L'Escala – Sant Martí d'Empúries", es: "L'Escala – Sant Martí d'Empúries" }, zone: "Costa Brava · L'Escala",
+    tram: { ca: "Tot el passeig fins a Sant Martí: pavimentat i pla, amb bancs. Surt del pàrquing públic davant del Museu de l'Anxova.", es: "Todo el paseo hasta Sant Martí: pavimentado y llano, con bancos. Sale del parking público frente al Museo de la Anchoa." },
+    km: { ca: "Més d'1 h anada i tornada", es: "Más de 1 h ida y vuelta" }, gain: { ca: "Pla, alguna rampa suau", es: "Llano, alguna rampa suave" },
+    shade: { ca: "Molta (pins)", es: "Mucha (pinos)" }, water: { ca: "Porta-la tu", es: "Llévala tú" },
+    photos: [
+      { f: "escala-1.jpg", ca: "La Nut pel passeig, sota els pins", es: "Nut por el paseo, bajo los pinos" },
+      { f: "escala-2.jpg", ca: "Un banc a l'ombra, davant del mar", es: "Un banco a la sombra, frente al mar" },
+      { f: "escala-3.jpg", ca: "Passera de fusta cap a una cala", es: "Pasarela de madera hacia una cala" },
+      { f: "escala-4.jpg", ca: "Una de les platges del camí", es: "Una de las playas del camino" },
+      { f: "escala-5.jpg", ca: "Entrada a la platja amb cartell de gossos prohibits", es: "Entrada a la playa con cartel de perros prohibidos" }
+    ],
+    note: { ca: "L'anada i tornada sencera va ser massa: l'endemà estava molt cansada. Un dia dolent, només la sortida de L'Escala. Millor fora de l'estiu: poca gent i apte per a carret. Normativa: gos lligat al passeig i cartells de gossos prohibits a les platges. Com anar-hi, ho decideix cadascú.", es: "La ida y vuelta entera fue demasiado: al día siguiente estaba muy cansada. Un día malo, solo la salida de L'Escala. Mejor fuera del verano: poca gente y apto para carrito. Normativa: perro atado en el paseo y carteles de perros prohibidos en las playas. Cómo ir, lo decide cada uno." } },
+  { id: "calella", seva: false, short: true, status: "ok",
+    name: { ca: "Cales de Calella de Palafrugell i Tamariu", es: "Calas de Calella de Palafrugell y Tamariu" }, zone: "Costa Brava · Palafrugell",
+    tram: { ca: "El passeig pla vora el mar de cada cala i la sorra dura arran d'aigua. Uns 10 minuts a cadascuna.", es: "El paseo llano junto al mar de cada cala y la arena dura junto al agua. Unos 10 minutos en cada una." },
+    km: { ca: "10 min a cada cala", es: "10 min en cada cala" }, gain: { ca: "Pla", es: "Llano" },
+    shade: { ca: "Gens", es: "Ninguna" }, water: { ca: "Cap font, només les dutxes de la platja", es: "Ninguna fuente, solo las duchas de la playa" },
+    photos: [
+      { f: "calella-1.jpg", ca: "La platja de Calella de Palafrugell", es: "La playa de Calella de Palafrugell" },
+      { f: "tamariu-1.jpg", ca: "La platja de Tamariu", es: "La playa de Tamariu" }
+    ],
+    note: { ca: "Bo per a l'endemà d'una sortida llarga: dos passejos curts i suaus, cadascun en un poble. Segons el cartell de l'Ajuntament de Palafrugell, a la platja no s'hi permeten gossos excepte de l'1 de novembre al 28 de febrer (sancions de fins a 1.500 €). Sorra dura només arran d'aigua.", es: "Bueno para el día después de una salida larga: dos paseos cortos y suaves, cada uno en un pueblo. Según el cartel del Ayuntamiento de Palafrugell, en la playa no se permiten perros excepto del 1 de noviembre al 28 de febrero (sanciones de hasta 1.500 €). Arena dura solo junto al agua." } },
   { id: "cingle", seva: true, short: true, status: "pending",
     name: { ca: "Passeig del Cingle", es: "Passeig del Cingle" }, zone: "Tavertet · Collsacabra",
     tram: { ca: "Sencer: uns 300 m arran del cingle, amb vistes al pantà de Sau.", es: "Entero: unos 300 m junto al cingle, con vistas al pantano de Sau." },
@@ -304,7 +329,7 @@ const ROUTES = [
     src: "https://www.catalanbms.org/es/itineraris/244/" },
   { id: "viladrau", seva: true, short: false, status: "pending",
     name: { ca: "Riera i ponts de Viladrau", es: "Riera y puentes de Viladrau" }, zone: "Montseny · Viladrau",
-    tram: { ca: "15 minuts vora la riera, des de l'Hotel Bofill.", es: "15 minutos junto a la riera, desde el Hotel Bofill." },
+    tram: { ca: "Vora la riera, sortint de l'Hotel Bofill.", es: "Junto a la riera, saliendo del Hotel Bofill." },
     km: "3,5 km", gain: { ca: "Per mesurar", es: "Por medir" },
     shade: { ca: "Per comprovar", es: "Por comprobar" }, water: { ca: "Riera", es: "Riera" },
     note: { ca: "La volta sencera, millor sense ella.", es: "La vuelta entera, mejor sin ella." },
@@ -318,7 +343,7 @@ const ROUTES = [
     src: "https://blog.komoot.de/guide/1574084/hiking-around-seva" },
   { id: "calma", seva: true, short: false, status: "pending",
     name: { ca: "Pla de la Calma", es: "Pla de la Calma" }, zone: "Montseny · Collformic",
-    tram: { ca: "Els primers 10-15 minuts des de Collformic, a la primavera o la tardor.", es: "Los primeros 10-15 minutos desde Collformic, en primavera u otoño." },
+    tram: { ca: "Només l'inici des de Collformic, a la primavera o la tardor.", es: "Solo el inicio desde Collformic, en primavera u otoño." },
     km: "14,8 km", gain: "~320 m",
     shade: { ca: "Poca", es: "Poca" }, water: { ca: "Per comprovar", es: "Por comprobar" },
     note: { ca: "Pot haver-hi bestiar. A l'hivern hi fa fred. Normativa: al Parc del Montseny, gos lligat. Com anar-hi, ho decideix cadascú.", es: "Puede haber ganado. En invierno hace frío. Normativa: en el Parque del Montseny, perro atado. Cómo ir, lo decide cada uno." },
@@ -340,8 +365,8 @@ const ROUTES = [
 ];
 
 const T = {
-  ca: { pending: "Per comprovar", ok: "Comprovada", tram: "→ Tram de 15 min", km: "Distància", gain: "Desnivell", shade: "Ombra", water: "Aigua", src: "Font de les dades" },
-  es: { pending: "Por comprobar", ok: "Comprobada", tram: "→ Tramo de 15 min", km: "Distancia", gain: "Desnivel", shade: "Sombra", water: "Agua", src: "Fuente de los datos" }
+  ca: { pending: "Per comprovar", ok: "Comprovada", tram: "→ Fins on és pla", km: "Distància", gain: "Desnivell", shade: "Ombra", water: "Aigua", src: "Font de les dades" },
+  es: { pending: "Por comprobar", ok: "Comprobada", tram: "→ Hasta dónde es llano", km: "Distancia", gain: "Desnivel", shade: "Sombra", water: "Agua", src: "Fuente de los datos" }
 };
 
 let lang = "ca", filter = "all";
@@ -365,7 +390,8 @@ function render() {
         <div><dt>${t.shade}</dt><dd>${esc(pick(r.shade))}</dd></div>
         <div><dt>${t.water}</dt><dd>${esc(pick(r.water))}</dd></div>
       </dl>
-      <footer><span>${esc(pick(r.note))}</span><a href="${esc(r.src)}" target="_blank" rel="noopener">${t.src}</a></footer>
+      ${r.photos ? `<div class="gallery">${r.photos.map(ph => `<a href="${esc(ph.f)}" target="_blank" rel="noopener"><img src="${esc(ph.f)}" alt="${esc(ph[lang])}" loading="lazy"></a>`).join("")}</div>` : ""}
+      <footer><span>${esc(pick(r.note))}</span>${r.src ? `<a href="${esc(r.src)}" target="_blank" rel="noopener">${t.src}</a>` : ""}</footer>
     </article>`).join("");
 }
 
